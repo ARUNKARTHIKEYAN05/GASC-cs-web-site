@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - GASC CS Department</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .dashboard-page {
+      background: linear-gradient(135deg, #0a1428, #162650);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .dashboard-header {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .dashboard-header h1 {
+      color: #0a1428;
+      font-size: 32px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .logout-btn {
+      padding: 12px 30px;
+      background: linear-gradient(135deg, #ff5252, #ff1744);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 82, 82, 0.2);
+    }
+
+    .logout-btn:hover {
+      background: linear-gradient(135deg, #ff1744, #d32f2f);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 82, 82, 0.3);
+    }
+
+    .dashboard-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .admin-section, .student-section {
+      background: white;
+      border-radius: 15px;
+      padding: 40px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .admin-section h2, .student-section h2 {
+      color: #0a1428;
+      font-size: 24px;
+      margin-bottom: 30px;
+      font-weight: 700;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+
+    .tab-btn {
+      padding: 12px 25px;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: #666;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .tab-btn.active {
+      border-bottom-color: #ffc107;
+      color: #0a1428;
+    }
+
+    .tab-btn:hover {
+      color: #0a1428;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      color: #0a1428;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: 'Poppins', sans-serif;
+      transition: 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #ffc107;
+      background: #fffbf0;
+    }
+
+    .save-btn {
+      padding: 12px 30px;
+      background: linear-gradient(135deg, #ffc107, #ffb300);
+      color: #0a1428;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 193, 7, 0.2);
+    }
+
+    .save-btn:hover {
+      background: linear-gradient(135deg, #ffb300, #ff9800);
+      transform: translateY(-2px);
+    }
+
+    .student-list {
+      margin-top: 30px;
+    }
+
+    .student-item {
+      background: #f5f7fa;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-left: 4px solid #ffc107;
+    }
+
+    .student-info p {
+      margin: 5px 0;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .student-info p strong {
+      color: #0a1428;
+    }
+
+    .delete-btn {
+      padding: 8px 15px;
+      background: #ff5252;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .delete-btn:hover {
+      background: #ff1744;
+    }
+
+    .profile-card {
+      background: linear-gradient(135deg, #0a1428, #162650);
+      color: white;
+      padding: 40px;
+      border-radius: 15px;
+      text-align: center;
+    }
+
+    .profile-photo {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 4px solid #ffc107;
+      margin: 0 auto 20px;
+      object-fit: cover;
+    }
+
+    .profile-card h3 {
+      color: #ffc107;
+      font-size: 24px;
+      margin: 15px 0;
+    }
+
+    .profile-card p {
+      color: #b0b0b0;
+      margin: 10px 0;
+      font-size: 15px;
+    }
+
+    .profile-card p strong {
+      color: #ffc107;
+    }
+
+    @media(max-width: 768px) {
+      .dashboard-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+
+      .dashboard-header h1 {
+        font-size: 24px;
+      }
+
+      .admin-section, .student-section {
+        padding: 25px 20px;
+      }
+
+      .student-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="dashboard-page">
+  <div class="dashboard-header">
+    <h1 id="dashboardTitle">Admin Dashboard</h1>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+
+  <div class="dashboard-content">
+    <!-- ADMIN DASHBOARD -->
+    <div id="adminDashboard" class="admin-section" style="display: none;">
+      <h2>Admin Management</h2>
+      
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('students')">Student Management</button>
+        <button class="tab-btn" onclick="switchTab('faculty')">Faculty Photos</button>
+      </div>
+
+      <!-- Students Tab -->
+      <div id="studentsTab" class="tab-content active">
+        <h3 style="color: #0a1428; margin-bottom: 20px; font-weight: 700;">Add/Update Student Data</h3>
+        
+        <div class="form-group">
+          <label>Student ID</label>
+          <input type="text" id="studentId" placeholder="Enter Student ID" />
+        </div>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="studentName" placeholder="Enter Full Name" />
+        </div>
+        <div class="form-group">
+          <label>Date of Birth</label>
+          <input type="date" id="studentDob" />
+        </div>
+        <div class="form-group">
+          <label>Roll No</label>
+          <input type="text" id="studentRoll" placeholder="Enter Roll No" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="studentEmail" placeholder="Enter Email" />
+        </div>
+        <div class="form-group">
+          <label>Student Photo</label>
+          <input type="file" id="studentPhoto" accept="image/*" />
+        </div>
+
+        <button class="save-btn" onclick="saveStudentData()">Save Student Data</button>
+
+        <div class="student-list" id="studentsList"></div>
+      </div>
+
+      <!-- Faculty Tab -->
+      <div id="facultyTab" class="tab-content" style="display: none;">
+        <h3 style="color: #0a1428; margin-bottom: 20px; font-weight: 700;">Upload Faculty Photos</h3>
+        
+        <div class="form-group">
+          <label>E. PRATHAPCHAKRAVARTHI (PC)</label>
+          <input type="file" id="facultyPhoto_PC" accept="image/*" />
+          <button class="save-btn" style="margin-top: 10px;" onclick="saveFacultyPhoto('PC')">Upload Photo</button>
+        </div>
+
+        <div class="form-group">
+          <label>Dr. TAMILARASI (TK)</label>
+          <input type="file" id="facultyPhoto_TK" accept="image/*" />
+          <button class="save-btn" style="margin-top: 10px;" onclick="saveFacultyPhoto('TK')">Upload Photo</button>
+        </div>
+
+        <div class="form-group">
+          <label>K. KANAGAVALLI (KK)</label>
+          <input type="file" id="facultyPhoto_KK" accept="image/*" />
+          <button class="save-btn" style="margin-top: 10px;" onclick="saveFacultyPhoto('KK')">Upload Photo</button>
+        </div>
+
+        <div class="form-group">
+          <label>Dr. VENKATESAN (VK)</label>
+          <input type="file" id="facultyPhoto_VK" accept="image/*" />
+          <button class="save-btn" style="margin-top: 10px;" onclick="saveFacultyPhoto('VK')">Upload Photo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STUDENT DASHBOARD -->
+    <div id="studentDashboard" class="student-section" style="display: none;">
+      <h2>My Profile</h2>
+      <div id="studentProfile" class="profile-card"></div>
+    </div>
+  </div>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

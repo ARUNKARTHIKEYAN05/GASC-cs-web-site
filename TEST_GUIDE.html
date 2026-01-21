@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login System Test Guide</title>
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: linear-gradient(135deg, #0a1428, #162650);
+      color: #333;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+    h1 {
+      color: #0a1428;
+      margin-bottom: 30px;
+    }
+    h2 {
+      color: #162650;
+      margin-top: 30px;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #ffc107;
+      padding-bottom: 10px;
+    }
+    .section {
+      margin-bottom: 30px;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+    .step {
+      margin: 15px 0;
+      padding: 10px;
+      background: white;
+      border-left: 4px solid #ffc107;
+      border-radius: 4px;
+    }
+    code {
+      background: #f0f0f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+    }
+    .button {
+      display: inline-block;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #ffc107, #ffb300);
+      color: #0a1428;
+      text-decoration: none;
+      border-radius: 6px;
+      margin: 10px 5px 10px 0;
+      cursor: pointer;
+      border: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .button:hover {
+      background: linear-gradient(135deg, #ffb300, #ff9800);
+    }
+    .debug-box {
+      background: #f0f0f0;
+      padding: 15px;
+      border-radius: 6px;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+    .success {
+      color: #0c0;
+    }
+    .error {
+      color: #c00;
+    }
+    .warning {
+      color: #f90;
+    }
+    ul {
+      margin: 10px 0;
+      padding-left: 20px;
+    }
+    li {
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔐 Login System Test Guide</h1>
+    
+    <h2>Step 1: Add Test Student (Admin)</h2>
+    <div class="section">
+      <p>First, we need to add a student using the Admin Dashboard.</p>
+      <div class="step">
+        <strong>1. Go to Admin Login</strong>
+        <br><button class="button" onclick="window.location.href='login.html?role=admin'">📊 Open Admin Login</button>
+      </div>
+      <div class="step">
+        <strong>2. Login with Admin Credentials:</strong>
+        <ul>
+          <li>User ID: <code>admin</code></li>
+          <li>Password: <code>admin123</code></li>
+        </ul>
+      </div>
+      <div class="step">
+        <strong>3. Add a Test Student with the following details:</strong>
+        <ul>
+          <li>Student ID: <code>C23UG202CSC001</code></li>
+          <li>Full Name: <code>John Doe</code></li>
+          <li>Date of Birth: <code>1996-05-15</code> (May 15, 1996)</li>
+          <li>Email: <code>john@gasc.edu.in</code></li>
+          <li>Photo: (Optional - you can upload a photo or skip)</li>
+        </ul>
+      </div>
+      <div class="step" style="background: #efe; border-left-color: #0c0;">
+        <strong style="color: #0c0;">✓ Click "Add Student" button</strong>
+      </div>
+    </div>
+
+    <h2>Step 2: Test Student Login</h2>
+    <div class="section">
+      <div class="step">
+        <strong>1. Go to Student Login</strong>
+        <br><button class="button" onclick="window.location.href='login.html?role=student'">👨‍🎓 Open Student Login</button>
+      </div>
+      <div class="step">
+        <strong>2. Enter Student Credentials:</strong>
+        <ul>
+          <li>User ID: <code>C23UG202CSC001</code></li>
+          <li>Date of Birth: <code>1996-05-15</code> (Use the calendar picker)</li>
+        </ul>
+      </div>
+      <div class="step" style="background: #efe; border-left-color: #0c0;">
+        <strong style="color: #0c0;">✓ Click "Login" button</strong>
+      </div>
+      <div class="step" style="background: #efe; border-left-color: #0c0;">
+        <strong style="color: #0c0;">✓ You should see the Student Dashboard with John Doe's information</strong>
+      </div>
+    </div>
+
+    <h2>Step 3: Debug Information</h2>
+    <div class="section">
+      <p>If login doesn't work, check the browser console for debugging information:</p>
+      <div class="step">
+        <strong>Open Browser Developer Tools:</strong>
+        <ul>
+          <li>Windows/Linux: Press <code>F12</code> or <code>Ctrl+Shift+I</code></li>
+          <li>Mac: Press <code>Cmd+Option+I</code></li>
+        </ul>
+      </div>
+      <div class="step">
+        <strong>Go to the "Console" tab and look for:</strong>
+        <ul>
+          <li><span class="success">✓ "Attempting student login..."</span> - Shows login attempt</li>
+          <li><span class="success">✓ "Student found:"</span> - Shows student data if found</li>
+          <li><span class="error">✗ "Student not found"</span> - Student doesn't exist</li>
+          <li><span class="warning">⚠ "Registered students:"</span> - Shows all students in system</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Common Issues & Solutions</h2>
+    <div class="section">
+      <div class="step">
+        <strong>Issue: "Invalid Student ID or DOB"</strong>
+        <ul>
+          <li>✓ Check that you entered the correct Student ID</li>
+          <li>✓ Make sure the DOB matches exactly (YYYY-MM-DD format)</li>
+          <li>✓ Verify the student was added successfully by logging in as Admin</li>
+        </ul>
+      </div>
+      <div class="step">
+        <strong>Issue: "Student profile not found"</strong>
+        <ul>
+          <li>✓ The student data may not be in localStorage</li>
+          <li>✓ Try adding the student again from Admin Dashboard</li>
+          <li>✓ Check browser console for exact error message</li>
+        </ul>
+      </div>
+      <div class="step">
+        <strong>Issue: Login button not working</strong>
+        <ul>
+          <li>✓ Check if you filled all fields</li>
+          <li>✓ For student login, make sure you selected a date from calendar</li>
+          <li>✓ Check browser console (F12) for JavaScript errors</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Next Steps</h2>
+    <div class="section">
+      <div class="step">
+        <strong>After successful login:</strong>
+        <ul>
+          <li>✓ Student Dashboard will show all student information</li>
+          <li>✓ Click "Explore Department" to go back to home page</li>
+          <li>✓ Click "Logout" to logout and return to login page</li>
+        </ul>
+      </div>
+      <div class="step">
+        <strong>Admin Features:</strong>
+        <ul>
+          <li>✓ View all registered students in a table</li>
+          <li>✓ Click "Edit" to modify student information</li>
+          <li>✓ Click "Delete" to remove a student</li>
+          <li>✓ Add student photos that display on their dashboard</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px; padding: 20px; background: #e8f4f8; border-radius: 8px; border-left: 4px solid #2196f3;">
+      <p style="margin: 0;">
+        <strong>💡 Pro Tip:</strong> All data is stored in browser's localStorage. If you want to clear all data and start fresh, 
+        press <code>F12</code>, go to Application → Local Storage → Clear All, then refresh the page.
+      </p>
+    </div>
+  </div>
+</body>
+</html>

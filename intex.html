@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GASC CS Department</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/index.min.js"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-left">
+    <a href="https://www.instagram.com/rac_gasc_sendamangalam/" target="_blank" class="college-logo">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAByMk4Fc5K26qzZthKALTQX8796Xl5oRrKA&s" alt="GASC Logo">
+    </a>
+    <h2>GASC SENDAMANGALAM</h2>
+  </div>
+  <div class="nav-center">
+    <button class="nav-btn" onclick="scrollToSection('home')">Home</button>
+    <button class="nav-btn" onclick="scrollToSection('about')">About</button>
+    <button class="nav-btn" onclick="scrollToSection('events')">Events</button>
+    <button class="nav-btn" onclick="scrollToSection('faculty')">Faculty</button>
+    <button class="nav-btn" onclick="scrollToSection('contact')">Contact</button>
+  </div>
+  <div class="nav-right">
+    <button onclick="window.location.href='login.html?role=student'">Student Login</button>
+    <button onclick="window.location.href='login.html?role=admin'">Admin Login</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>DEPARTMENT OF COMPUTER SCIENCE</h1>
+    <p class="hero-subtitle">Excellence in Education, Innovation & Research</p>
+    <p class="hero-tagline">Innovate • Learn • Lead • Transform</p>
+    <button class="hero-cta" onclick="scrollToSection('faculty')">Explore Our Faculty →</button>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="events" id="events">
+  <h2>Department Events & Initiatives</h2>
+  <p class="section-subtitle">Stay Updated with Our Latest Programs</p>
+  <div class="cards">
+    <div class="card">
+      <span class="card-icon">🚀</span>
+      <h3>Tech Symposium 2026</h3>
+      <p>Annual conference bringing together industry leaders and students</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🤖</span>
+      <h3>AI & ML Workshop</h3>
+      <p>Hands-on training sessions in Artificial Intelligence and Machine Learning</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">💻</span>
+      <h3>Hackathon 2026</h3>
+      <p>24-hour innovation challenge with exciting prizes and opportunities</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🤝</span>
+      <h3>Industry Connect</h3>
+      <p>Networking sessions with leading tech companies and placement opportunities</p>
+    </div>
+  </div>
+  <button class="events-cta-btn" onclick="registerEvent()">Register for Events →</button>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about" id="about">
+  <div class="about-container">
+    <div class="about-content">
+      <h2>About Our Department</h2>
+      <p class="about-intro">
+        The Department of Computer Science at GASC Sendamangalam is dedicated to fostering excellence in computer science education, research, and innovation. Our mission is to produce competent and ethical computer science professionals who can address the technological challenges of the modern world.
+      </p>
+      <p class="about-description">
+        With a strong foundation in core computer science concepts, our curriculum integrates cutting-edge technologies including Artificial Intelligence, Machine Learning, Cloud Computing, and Web Development. We believe in a holistic approach to education that combines theoretical knowledge with practical skills, ensuring our students are industry-ready upon graduation.
+      </p>
+      <p class="about-mission">
+        Our faculty members are experienced educators and researchers committed to guiding students through their academic journey. We provide state-of-the-art laboratory facilities, collaborative learning environments, and industry partnerships to enhance the educational experience.
+      </p>
+    </div>
+    
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">4</div>
+        <div class="stat-label">Expert Faculty</div>
+        <p class="stat-desc">Dedicated professors with advanced degrees and industry experience</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">280+</div>
+        <div class="stat-label">Active Students</div>
+        <p class="stat-desc">UG & PG students pursuing excellence in computer science</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">5</div>
+        <div class="stat-label">Computer Labs</div>
+        <p class="stat-desc">Equipped with latest systems and software for hands-on learning</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Placement Rate</div>
+        <p class="stat-desc">Strong industry partnerships ensuring career opportunities</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <h2>Campus Gallery</h2>
+  <div class="gallery-container">
+    <div class="gallery-track">
+      <div class="gallery-item">
+        <div class="gallery-placeholder">📷 Campus View 1</div>
+        <img src="https://tngasa.com/wp-content/uploads/2021/07/Govt-Arts-Sendamangalam.jpg" alt="Campus View 1" class="gallery-image">
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">📸 Lab Equipment</div>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRffSeQOYcGMYNegP2rQwFhMu3k8YdGghH3tg&s" alt="Laboratory equipment and computer workstations in a well-lit campus lab facility" class="gallery-image">
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">🏛️ Main Building</div>
+        <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=400&h=300&fit=crop" alt="Main Building" class="gallery-image">
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">📚 Library</div>
+        <img src="https://images.unsplash.com/photo-150784272343-583f20270319?w=400&h=300&fit=crop" alt="Library" class="gallery-image">
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">🎓 Classroom</div>
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=300&fit=crop" alt="Classroom" class="gallery-image">
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">🖥️ Computer Lab</div>
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=300&fit=crop" alt="Computer Lab" class="gallery-image">
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">🌳 Campus Grounds</div>
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=300&fit=crop" alt="Campus Grounds" class="gallery-image">
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">🎪 Events</div>
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop" alt="Campus Events" class="gallery-image">
+      </div>
+    </div>
+  </div>
+  <div class="gallery-nav">
+    <button onclick="scrollGallery(-300)" class="gallery-btn">❮ Previous</button>
+    <button onclick="scrollGallery(300)" class="gallery-btn">Next ❯</button>
+  </div>
+</section>
+
+<!-- OUR FACULTY -->
+<section class="faculty" id="faculty">
+  <h2>Our Faculty</h2>
+  <p class="section-subtitle">Meet the Experts Shaping Future Technology Leaders</p>
+  <div class="faculty-grid">
+    <div class="faculty-card">
+      <div class="faculty-avatar">
+        <img src="https://instagram.fsxv4-1.fna.fbcdn.net/v/t51.2885-19/322976701_5817504781700733_482077573275567163_n.jpg?stp=dst-jpg_s150x150_tt6&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=instagram.fsxv4-1.fna.fbcdn.net&_nc_cat=109&_nc_oc=Q6cZ2QEzbJUEC5cyfSRhzs7e6jJ8GSNAPpOv4FyYB_PDIPJpdJEYz6NkNb4gWYGfb_VLp6wetNS1hEL9pYfdDzdgTYbB&_nc_ohc=wt5zefRsooIQ7kNvwGY6w7g&_nc_gid=8km-Mlai9TXiKRfb-cStkQ&edm=ALGbJPMBAAAA&ccb=7-5&oh=00_Afo8mi9wxHXR5RZWrTLiU_QCy5DJMDl6Ud0nJKPYa79PCA&oe=6971CBAB&_nc_sid=7d3ac5" alt="Prof. E. Prathapchakravarthi" class="faculty-photo">
+      </div>
+      <h3>E.PRATHAPCHAKRAVARTHI</h3>
+      <p class="designation">Professor & Head of Department</p>
+      <p class="expertise">AI & Machine Learning</p>
+      <p class="bio">Specializes in deep learning and neural networks with over 15 years of experience</p>
+    </div>
+    <div class="faculty-card">
+      <div class="faculty-avatar">
+        <img src="https://ui-avatars.com/api/?name=Dr+Tamilarasi&background=ffc107&color=0a1428&bold=true&size=200" alt="Dr. Tamilarasi" class="faculty-photo">
+      </div>
+      <h3>Dr. TAMILARASI</h3>
+      <p class="designation">Associate Professor</p>
+      <p class="expertise">Data Science & Analytics</p>
+      <p class="bio">Expert in data analytics, big data technologies and business intelligence</p>
+    </div>
+    <div class="faculty-card">
+      <div class="faculty-avatar">
+        <img src="https://ui-avatars.com/api/?name=K+Kanagavalli&background=1a7a34&color=ffffff&bold=true&size=200" alt="K. Kanagavalli" class="faculty-photo">
+      </div>
+      <h3>K. KANAGAVALLI</h3>
+      <p class="designation">Assistant Professor</p>
+      <p class="expertise">Web Development & Cloud Computing</p>
+      <p class="bio">Passionate about modern web technologies and cloud-native applications</p>
+    </div>
+    <div class="faculty-card">
+      <div class="faculty-avatar">
+        <img src="https://ui-avatars.com/api/?name=Dr+Venkatesan&background=0a1428&color=ffc107&bold=true&size=200" alt="Dr. Venkatesan" class="faculty-photo">
+      </div>
+      <h3>Dr. VENKATESAN</h3>
+      <p class="designation">Assistant Professor</p>
+      <p class="expertise">Mathematics & Algorithms</p>
+      <p class="bio">Focuses on discrete mathematics, algorithms and computational theory</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact" id="contact">
+  <h2>Get In Touch</h2>
+  <p class="section-subtitle">We'd Love to Hear From You</p>
+  <div class="contact-container">
+    <div class="contact-info">
+      <div class="contact-card">
+        <span class="contact-icon">📧</span>
+        <h3>Email</h3>
+        <p><a href="mailto:gascsenthaics@gmail.com">gascsenthaics@gmail.com</a></p>
+      </div>
+      <div class="contact-card">
+        <span class="contact-icon">📞</span>
+        <h3>Phone</h3>
+        <p><a href="tel:+918743123456">+91-8743-123456</a></p>
+      </div>
+      <div class="contact-card">
+        <span class="contact-icon">📍</span>
+        <h3>Location</h3>
+        <p>GASC Sendamangalam<br>Tamil Nadu, India</p>
+      </div>
+      <div class="contact-card">
+        <span class="contact-icon">🕐</span>
+        <h3>Office Hours</h3>
+        <p>Monday - Friday<br>9:00 AM - 4:00 PM IST</p>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="handleContactForm(event)">
+      <h3>Send us a Message</h3>
+      <input type="text" id="contactName" placeholder="Your Full Name" required>
+      <input type="email" id="contactEmail" placeholder="Your Email Address" required>
+      <input type="text" id="contactDeptId" placeholder="Department ID (Optional)">
+      <input type="text" id="contactSubject" placeholder="Subject" required>
+      <textarea id="contactMessage" placeholder="Your Message (min 10 characters)" rows="5" minlength="10" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h4>Contact Us</h4>
+      <p><strong>Email:</strong> cs@gasc.edu.in</p>
+      <p><strong>Phone:</strong> +91-8743-123456</p>
+      <p><strong>Address:</strong> GASC Sendamangalam, Tamil Nadu</p>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#faculty">Faculty</a></li>
+        <li><a href="#events">Events</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Follow Us</h4>
+      <p>Facebook | Twitter | LinkedIn | Instagram</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 GASC CS Department. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

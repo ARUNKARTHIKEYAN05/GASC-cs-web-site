@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - GASC CS Department</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0a1428, #162650);
+      padding: 20px;
+    }
+
+    .login-container {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      max-width: 900px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .login-left {
+      background: linear-gradient(135deg, #0a1428, #162650);
+      color: white;
+      padding: 60px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .login-left img {
+      height: 80px;
+      width: 80px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+    }
+
+    .login-left h1 {
+      font-size: 28px;
+      margin-bottom: 15px;
+      color: #ffc107;
+      font-weight: 700;
+    }
+
+    .login-left p {
+      color: #c0c0c0;
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .login-left .tagline {
+      color: #ffc107;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .login-right {
+      padding: 60px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .login-right h2 {
+      color: #0a1428;
+      margin-bottom: 10px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .login-right .subtitle {
+      color: #999;
+      margin-bottom: 35px;
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      color: #0a1428;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: 'Poppins', sans-serif;
+      transition: 0.3s ease;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #ffc107;
+      background: #fffbf0;
+      box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.1);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #ffc107, #ffb300);
+      color: #0a1428;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 16px;
+      transition: 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 193, 7, 0.2);
+      margin-top: 10px;
+    }
+
+    .login-btn:hover {
+      background: linear-gradient(135deg, #ffb300, #ff9800);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 193, 7, 0.3);
+    }
+
+    .back-btn {
+      margin-top: 20px;
+      padding: 12px;
+      background: transparent;
+      border: 2px solid #ffc107;
+      color: #ffc107;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s ease;
+      text-decoration: none;
+      text-align: center;
+      display: block;
+    }
+
+    .back-btn:hover {
+      background: #ffc107;
+      color: #0a1428;
+    }
+
+    .alert {
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .alert-error {
+      background: #fee;
+      color: #c00;
+      border: 2px solid #fcc;
+    }
+
+    .alert-success {
+      background: #efe;
+      color: #0c0;
+      border: 2px solid #cfc;
+    }
+
+    @media(max-width: 768px) {
+      .login-container {
+        grid-template-columns: 1fr;
+      }
+
+      .login-left {
+        padding: 40px 20px;
+      }
+
+      .login-right {
+        padding: 40px 20px;
+      }
+
+      .login-left h1 {
+        font-size: 24px;
+      }
+
+      .login-right h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="login-page">
+  <div class="login-container">
+    <!-- Left Side -->
+    <div class="login-left">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAByMk4Fc5K26qzZthKALTQX8796Xl5oRrKA&s" alt="GASC Logo">
+      <h1>GASC SENDAMANGALAM</h1>
+      <p>Department of Computer Science</p>
+      <p class="tagline">Excellence in Education & Innovation</p>
+    </div>
+
+    <!-- Right Side -->
+    <div class="login-right">
+      <h2 id="loginTitle">Student Login</h2>
+      <p class="subtitle" id="loginSubtitle">Enter your credentials to access your dashboard</p>
+
+      <div id="alertBox"></div>
+
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="uid">User ID</label>
+          <input type="text" id="uid" placeholder="Enter your User ID">
+        </div>
+
+        <div class="form-group">
+          <label for="pwd" id="pwdLabel">Password</label>
+          <input type="password" id="pwd" placeholder="Enter your password">
+          <input type="date" id="dobInput" style="display:none;">
+        </div>
+
+        <button type="submit" class="login-btn">Login</button>
+      </form>
+
+      <a href="intex.html" class="back-btn">← Back to Home</a>
+    </div>
+  </div>
+</div>
+
+<script src="login.js"></script>
+</body>
+</html>

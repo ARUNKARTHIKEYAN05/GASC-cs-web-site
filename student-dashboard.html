@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile - GASC CS Department</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="student-dashboard-wrapper">
+    <!-- NAVBAR -->
+    <nav>
+      <div class="nav-left">
+        <h2>GASC SENDAMANGALAM - Student Dashboard</h2>
+      </div>
+      <div class="nav-right">
+        <button onclick="window.location.href='intex.html'" class="nav-btn">Back to Home</button>
+        <button class="logout-btn" onclick="studentLogout()">Logout</button>
+      </div>
+    </nav>
+
+    <!-- STUDENT DASHBOARD CONTENT -->
+    <div class="student-dashboard">
+      <div id="studentProfileCard" class="profile-card">
+        <!-- Will be populated by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <script src="student-dashboard.js"></script>
+</body>
+</html>

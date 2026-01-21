@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - GASC CS Department</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="admin-dashboard-wrapper">
+    <!-- NAVBAR -->
+    <nav>
+      <div class="nav-left">
+        <h2>GASC SENDAMANGALAM - Admin Dashboard</h2>
+      </div>
+      <div class="nav-right">
+        <button class="nav-btn" onclick="window.location.href='intex.html'">← Back to Home</button>
+        <button class="logout-btn" onclick="adminLogout()">Logout</button>
+      </div>
+    </nav>
+
+    <!-- ADMIN DASHBOARD CONTENT -->
+    <div class="admin-dashboard">
+      <div class="dashboard-header">
+        <h1>Student Management Panel</h1>
+        <p>Add, edit, and manage student login credentials</p>
+      </div>
+
+      <!-- Add Student Form -->
+      <div class="admin-section">
+        <h2>Add New Student</h2>
+        <div class="form-container">
+          
+          <!-- PERSONAL DETAILS SECTION (Mandatory) -->
+          <div style="grid-column: 1 / -1; border-bottom: 3px solid #0a1428; padding-bottom: 20px; margin-bottom: 20px;">
+            <h3 style="color: #0a1428; margin: 0 0 15px 0; display: flex; align-items: center; gap: 8px;">
+              👤 Personal Details <span style="color: #d32f2f; font-weight: bold; font-size: 14px;">(Required)</span>
+            </h3>
+          </div>
+
+          <div class="form-group">
+            <label for="studentId">Student ID <span style="color: #d32f2f;">*</span></label>
+            <input type="text" id="studentId" placeholder="C23UG202CSC001" pattern="C23UG202CSC\d{3}">
+            <small>Format: C23UG202CSC001 to C23UG202CSC045</small>
+          </div>
+          
+          <div class="form-group">
+            <label for="studentName">Full Name <span style="color: #d32f2f;">*</span></label>
+            <input type="text" id="studentName" placeholder="Enter student name">
+          </div>
+          
+          <div class="form-group">
+            <label for="studentDob">Date of Birth <span style="color: #d32f2f;">*</span></label>
+            <input type="date" id="studentDob">
+          </div>
+          
+          <div class="form-group">
+            <label for="studentPhone">Phone Number <span style="color: #d32f2f;">*</span></label>
+            <input type="tel" id="studentPhone" placeholder="+91-9876543210">
+          </div>
+          
+          <div class="form-group">
+            <label for="studentRollNo">Roll Number <span style="color: #d32f2f;">*</span></label>
+            <input type="text" id="studentRollNo" placeholder="Enter roll number">
+          </div>
+
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label for="studentEmail">Email Address <span style="color: #999;">(Optional)</span></label>
+            <input type="email" id="studentEmail" placeholder="student@gasc.edu.in">
+          </div>
+
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label for="studentAddress">Address <span style="color: #999;">(Optional)</span></label>
+            <textarea id="studentAddress" placeholder="Enter full address" style="padding:10px; border:2px solid #e0e0e0; border-radius:4px; font-family:'Poppins',sans-serif; resize:vertical; min-height:80px;"></textarea>
+          </div>
+
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label for="studentPhoto">Student Photo <span style="color: #999;">(Optional)</span></label>
+            <input type="file" id="studentPhoto" accept="image/*">
+            <small>Upload student profile photo</small>
+          </div>
+
+          <!-- BANK DETAILS SECTION (Optional) -->
+          <div style="grid-column: 1 / -1; border-bottom: 2px solid #ffc107; padding-top: 20px; padding-bottom: 20px; margin-top: 20px; margin-bottom: 20px;">
+            <h3 style="color: #0a1428; margin: 0 0 15px 0; display: flex; align-items: center; gap: 8px;">
+              🏦 Bank Details <span style="color: #999; font-weight: normal; font-size: 13px;">(Optional - can be added later)</span>
+            </h3>
+          </div>
+
+          <div class="form-group">
+            <label for="studentAcNumber">Bank Account Number</label>
+            <input type="text" id="studentAcNumber" placeholder="Enter account number">
+          </div>
+
+          <div class="form-group">
+            <label for="studentIFSC">IFSC Code</label>
+            <input type="text" id="studentIFSC" placeholder="Enter IFSC code (e.g., SBIN0001234)">
+          </div>
+
+          <!-- CERTIFICATE DETAILS SECTION (Optional) -->
+          <div style="grid-column: 1 / -1; border-bottom: 2px solid #ffc107; padding-top: 20px; padding-bottom: 20px; margin-top: 20px; margin-bottom: 20px;">
+            <h3 style="color: #0a1428; margin: 0 0 15px 0; display: flex; align-items: center; gap: 8px;">
+              📄 Certificate Details <span style="color: #999; font-weight: normal; font-size: 13px;">(Optional - can be added later)</span>
+            </h3>
+          </div>
+
+          <div class="form-group">
+            <label for="studentIncomeCertNo">Income Certificate Number</label>
+            <input type="text" id="studentIncomeCertNo" placeholder="Enter income certificate number">
+          </div>
+
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label for="studentIncomeCertPdf">Income Certificate PDF</label>
+            <input type="file" id="studentIncomeCertPdf" accept="application/pdf">
+          </div>
+
+          <div class="form-group">
+            <label for="studentCommunityCertNo">Community Certificate Number</label>
+            <input type="text" id="studentCommunityCertNo" placeholder="Enter community certificate number">
+          </div>
+
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label for="studentCommunityCertPdf">Community Certificate PDF</label>
+            <input type="file" id="studentCommunityCertPdf" accept="application/pdf">
+          </div>
+
+          <button onclick="addStudent()" class="btn-primary" style="grid-column: 1 / -1; justify-self: flex-end; margin-top: 20px;">Add Student</button>
+        </div>
+      </div>
+
+      <!-- Students List -->
+      <div class="admin-section">
+        <h2>Registered Students</h2>
+        
+        <!-- Search Bar -->
+        <div style="margin-bottom: 20px; display: flex; gap: 10px; align-items: center;">
+          <input type="text" id="searchStudent" placeholder="🔍 Search by Name, ID, or Email..." 
+            style="flex: 1; padding: 12px; border: 2px solid #e0e0e0; border-radius: 4px; font-family: 'Poppins', sans-serif; font-size: 14px;"
+            onkeyup="searchStudents()">
+          <button onclick="clearSearch()" style="padding: 12px 20px; background: #757575; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 14px;">Clear</button>
+        </div>
+        
+        <div id="studentsList" class="students-table-container">
+          <p class="empty-message">No students registered yet</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDIT MODAL -->
+    <div id="editModal" class="modal" style="display:none;">
+      <div class="modal-content">
+        <span class="close-modal" onclick="closeEditModal()">&times;</span>
+        <h2>Edit Student Information</h2>
+        
+        <form id="editForm" class="form-container">
+          <!-- PERSONAL DETAILS SECTION -->
+          <div style="grid-column: 1 / -1; border-bottom: 3px solid #0a1428; padding-bottom: 20px; margin-bottom: 20px;">
+            <h3 style="color: #0a1428; margin: 0 0 15px 0; display: flex; align-items: center; gap: 8px;">
+              👤 Personal Details
+            </h3>
+          </div>
+
+          <div class="form-group">
+            <label for="editStudentId">Student ID</label>
+            <input type="text" id="editStudentId" readonly>
+          </div>
+          <div class="form-group">
+            <label for="editStudentName">Full Name</label>
+            <input type="text" id="editStudentName">
+          </div>
+          <div class="form-group">
+            <label for="editStudentDob">Date of Birth</label>
+            <input type="date" id="editStudentDob">
+          </div>
+          <div class="form-group">
+            <label for="editStudentPhone">Phone Number</label>
+            <input type="tel" id="editStudentPhone">
+          </div>
+          <div class="form-group">
+            <label for="editStudentRollNo">Roll Number</label>
+            <input type="text" id="editStudentRollNo">
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label for="editStudentEmail">Email Address</label>
+            <input type="email" id="editStudentEmail">
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label for="editStudentAddress">Address</label>
+            <textarea id="editStudentAddress" style="padding:10px; border:2px solid #e0e0e0; border-radius:4px; font-family:'Poppins',sans-serif; resize:vertical; min-height:80px;"></textarea>
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label for="editStudentPhoto">Student Photo</label>
+            <input type="file" id="editStudentPhoto" accept="image/*">
+            <small>Leave empty to keep current photo</small>
+            <div id="currentPhotoPreview" style="margin-top:10px;"></div>
+          </div>
+
+          <!-- BANK DETAILS SECTION -->
+          <div style="grid-column: 1 / -1; border-bottom: 2px solid #ffc107; padding-top: 20px; padding-bottom: 20px; margin-top: 20px; margin-bottom: 20px;">
+            <h3 style="color: #0a1428; margin: 0 0 15px 0; display: flex; align-items: center; gap: 8px;">
+              🏦 Bank Details
+            </h3>
+          </div>
+
+          <div class="form-group">
+            <label for="editStudentAcNumber">Bank Account Number</label>
+            <input type="text" id="editStudentAcNumber">
+          </div>
+          <div class="form-group">
+            <label for="editStudentIFSC">IFSC Code</label>
+            <input type="text" id="editStudentIFSC">
+          </div>
+
+          <!-- CERTIFICATE DETAILS SECTION -->
+          <div style="grid-column: 1 / -1; border-bottom: 2px solid #ffc107; padding-top: 20px; padding-bottom: 20px; margin-top: 20px; margin-bottom: 20px;">
+            <h3 style="color: #0a1428; margin: 0 0 15px 0; display: flex; align-items: center; gap: 8px;">
+              📄 Certificate Details
+            </h3>
+          </div>
+
+          <div class="form-group">
+            <label for="editStudentIncomeCertNo">Income Certificate Number</label>
+            <input type="text" id="editStudentIncomeCertNo">
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label for="editStudentIncomeCertPdf">Income Certificate PDF</label>
+            <input type="file" id="editStudentIncomeCertPdf" accept="application/pdf">
+            <small>Leave empty to keep current PDF</small>
+            <div id="currentIncomePdfPreview" style="margin-top:10px;"></div>
+          </div>
+          <div class="form-group">
+            <label for="editStudentCommunityCertNo">Community Certificate Number</label>
+            <input type="text" id="editStudentCommunityCertNo">
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label for="editStudentCommunityCertPdf">Community Certificate PDF</label>
+            <input type="file" id="editStudentCommunityCertPdf" accept="application/pdf">
+            <small>Leave empty to keep current PDF</small>
+            <div id="currentCommunityPdfPreview" style="margin-top:10px;"></div>
+          </div>
+
+          <div class="modal-button-footer">
+            <button type="button" onclick="closeEditModal()" class="btn-secondary">Cancel</button>
+            <button type="button" onclick="saveEditStudent()" class="btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin-dashboard.js"></script>
+</body>
+</html>
